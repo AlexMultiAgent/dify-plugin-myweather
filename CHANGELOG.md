@@ -24,6 +24,8 @@ is listed first.
   artifacts; `.difyignore` mirrors those rules.
 - CI verifies the pinned Dify CLI checksum before use, and Dependabot now covers
   development dependencies as well as the pinned GitHub Actions.
+- The plugin is now licensed under the Apache License 2.0 (previously MIT),
+  adding an explicit patent grant and modification-notice requirements.
 
 ## 0.1.5 - 2026-11-23
 

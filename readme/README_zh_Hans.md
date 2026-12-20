@@ -213,6 +213,6 @@ PR 流程见 [docs/marketplace/README.md](../docs/marketplace/README.md)。
 
 ## 许可协议
 
-MIT License，详见 [LICENSE](./LICENSE)。
+Apache License 2.0，详见 [LICENSE](./LICENSE)。
 
 英文版文档见 [README.md](../README.md)。
