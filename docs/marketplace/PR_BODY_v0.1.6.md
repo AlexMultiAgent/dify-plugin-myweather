@@ -109,3 +109,12 @@ Compared with 0.1.5, seven packaged files differ: the runtime fixes in
 development-check documentation in `README.md` and `readme/README_zh_Hans.md`. The
 0.1.6 release also carries a signed build-provenance bundle
 (`myweather-0.1.6.sigstore.json`) as a GitHub Release asset.
+
+## Source repository update
+
+The source repository README now displays the OpenSSF Best Practices Passing badge (project 18415):
+https://www.bestpractices.dev/projects/18415
+
+Commit: https://github.com/AlexMultiAgent/dify-plugin-myweather/commit/51d95bc
+
+This documentation update was made after the 0.1.6 release; the submitted 0.1.6 package, its contents, and its SHA-256 are unchanged.
