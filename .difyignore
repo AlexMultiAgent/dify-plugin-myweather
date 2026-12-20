@@ -1,6 +1,7 @@
 .git
 .github
 .gitignore
+.gitattributes
 .difyignore
 .claude
 CLAUDE.local.md
@@ -8,6 +9,8 @@ CLAUDE.local.md
 .superpowers
 .remember
 .playwright-mcp
+.vscode
+.idea
 .venv
 venv
 __pycache__
@@ -18,10 +21,15 @@ tests
 docs
 scripts
 output
+tmp
 CHANGELOG.md
 *.difypkg
+*.err
+*.out
 .env
 .env.example
 uv.lock
 MARKETPLACE_CHECKLIST.md
 SECURITY.md
+.DS_Store
+Thumbs.db

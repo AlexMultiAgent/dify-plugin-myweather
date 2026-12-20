@@ -49,25 +49,18 @@ updates:
     # dependency cannot start being bumped automatically by accident.
     allow:
       - dependency-name: "pytest"
-        update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
-          - "version-update:semver-major"
       - dependency-name: "ruff"
-        update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
-          - "version-update:semver-major"
       - dependency-name: "pyright"
-        update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
-          - "version-update:semver-major"
       - dependency-name: "pip-audit"
-        update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
-          - "version-update:semver-major"
+      # Transitive dev dependency of pip-audit (CacheControl[filecache]);
+      # it lives in uv.lock only and is never shipped in the runtime package.
+      - dependency-name: "filelock"
+      # Allow every development dependency, including transitive ones.
+      # Security updates enumerate every vulnerable package in uv.lock, so a
+      # name-only allow-list makes the job fail with "all_versions_ignored"
+      # as soon as a transitive dev dependency (e.g. filelock) has an advisory.
+      - dependency-name: "*"
+        dependency-type: "development"
     groups:
       python-minor:
         patterns:

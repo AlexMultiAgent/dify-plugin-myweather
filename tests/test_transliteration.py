@@ -100,6 +100,13 @@ def test_strip_korean_admin_suffix():
     assert strip_korean_admin_suffix("구") == "구"
 
 
+def test_strip_korean_admin_suffix_strips_compound_suffixes():
+    assert strip_korean_admin_suffix("서울특별시") == "서울"
+    assert strip_korean_admin_suffix("부산광역시") == "부산"
+    assert strip_korean_admin_suffix("세종특별자치시") == "세종"
+    assert strip_korean_admin_suffix("제주특별자치도") == "제주"
+
+
 # ---------------------------------------------------------------------------
 # Kana -> Hepburn
 # ---------------------------------------------------------------------------
@@ -110,6 +117,11 @@ def test_strip_korean_admin_suffix():
         ("さっぽろ", "sapporo"),
         ("きょうと", "kyoto"),
         ("おおさか", "osaka"),
+        ("おおいた", "oita"),
+        ("とおやま", "toyama"),
+        ("にいがた", "niigata"),
+        ("いいづか", "iizuka"),
+        ("ふじい", "fujii"),
         ("よこはま", "yokohama"),
         ("なごや", "nagoya"),
         ("ふくおか", "fukuoka"),

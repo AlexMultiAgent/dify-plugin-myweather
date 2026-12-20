@@ -184,11 +184,16 @@ cd ..
 dify plugin package dify-plugin-myweather -o myweather-ci.difypkg
 cd dify-plugin-myweather
 uv run python scripts/verify_package.py ../myweather-ci.difypkg --source-root .
+# Linux only: the Dify CLI's local runtime creates .venv/bin/python.
+uv run python scripts/smoke_package.py ../myweather-ci.difypkg
 ```
 
 The plugin itself does not log raw location text, including at debug level.
 The package verifier rejects development files and requires every runtime file to
-match the source tree byte for byte.
+match the source tree byte for byte. The smoke script loads the built package
+through the official Dify plugin CLI and validates deterministic error-path
+invocations against the output contract; CI runs it in the `Package smoke` job
+on ubuntu-latest.
 
 ## Releasing
 

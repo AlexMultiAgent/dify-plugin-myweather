@@ -12,6 +12,7 @@ import yaml
 from tools.weather_logic import (
     DEFAULT_TIMEOUT,
     MAX_LOCATION_CANDIDATES,
+    MAX_LOCATION_LENGTH,
     WeatherLookupError,
     WeatherLookupTimeout,
     _build_summary,
@@ -1475,6 +1476,50 @@ def test_tool_emits_every_declared_variable():
     assert variables - {None} == set(_OUTPUT_FIELDS)
 
 
+def test_tool_does_not_echo_oversized_location():
+    oversized = "A" * 5000
+    messages = _invoke_tool({"location": oversized})
+
+    payload = _json_payload(messages)
+    text = _text_output(messages)
+    variables = {
+        getattr(message.message, "variable_name", None): getattr(
+            message.message, "variable_value", None
+        )
+        for message in messages
+        if message.type.name == "VARIABLE"
+    }
+
+    assert len(payload["location"]) <= MAX_LOCATION_LENGTH
+    assert len(str(variables["location"])) <= MAX_LOCATION_LENGTH
+    assert "Location is too long" in text
+    assert oversized not in text
+    assert oversized not in str(variables["summary"])
+
+
+def test_tool_empty_location_honors_explicit_language():
+    messages = _invoke_tool({"location": "   ", "language": "zh-Hans"})
+
+    payload = _json_payload(messages)
+    text = _text_output(messages)
+
+    assert payload["language"] == "zh-Hans"
+    assert payload["location"] == ""
+    assert "天气查询失败" in text
+    assert "Location is required." in text
+
+
+def test_tool_empty_location_defaults_to_english():
+    messages = _invoke_tool({"location": "   "})
+
+    payload = _json_payload(messages)
+    text = _text_output(messages)
+
+    assert payload["language"] == "en-US"
+    assert payload["location"] == ""
+    assert "Weather lookup failed" in text
+
+
 def test_error_message_without_location_omits_placeholder():
     message = _error_message("", "Location is required.", "en-US")
     assert "(empty)" not in message
@@ -1493,6 +1538,18 @@ def test_open_meteo_queries_romanizes_hangul():
 def test_open_meteo_queries_romanizes_kana():
     queries = _open_meteo_queries("とうきょう", "ja")
     assert queries[0] == ("tokyo", "en")
+
+
+def test_open_meteo_queries_keeps_double_i_in_kana_names():
+    assert _open_meteo_queries("にいがた", "ja")[0] == ("niigata", "en")
+
+
+@pytest.mark.parametrize(
+    ("location", "expected"),
+    [("서울특별시", "seoul"), ("부산광역시", "busan")],
+)
+def test_open_meteo_queries_strips_compound_korean_admin_suffix(location, expected):
+    assert _open_meteo_queries(location, "ko")[0] == (expected, "en")
 
 
 def test_open_meteo_queries_expands_japanese_place_names():
