@@ -74,30 +74,30 @@ uv lock --check: passed
 pip-audit (runtime requirements): no known vulnerabilities
 requirements.txt matches uv export: yes (104 requirement lines)
 package verification: 19 runtime entries verified
-GitHub Actions Linux CI (tag v0.1.6): quality, Package smoke, and release jobs passed
-rebuilt package verification (main 5a67e1d): 19 runtime entries verified
+GitHub Actions Linux CI (tag v0.1.6 at 3e0bbcf): quality, Package smoke, and release jobs passed
+package verification (tag v0.1.6): 19 runtime entries verified
 ```
 
-The package attached to the GitHub Release (built from tag `v0.1.6`) was downloaded
-and verified against the tagged source tree. Its SHA-256 is
-`9a31e7a40f95049c85d54dfbc3f1af90f8f7be82ba8ce6394e83cbb33f08f8b7`, and its build
-provenance was verified with `gh attestation verify`.
+The package attached to the GitHub Release (built by CI from tag `v0.1.6`, which
+was moved to main commit `3e0bbcf` so the tagged source includes the Apache-2.0
+relicense and the README badge) was downloaded and verified against the tagged
+source tree. Its SHA-256 is
+`920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac`, and its build
+provenance was verified with `gh attestation verify` against the attached
+`myweather-0.1.6.sigstore.json` bundle.
 
-The package submitted in this PR was rebuilt from main commit `5a67e1d` (which
-includes the README badge from `51d95bc` and the Apache-2.0 relicense) with the
-official Dify plugin CLI 0.6.15 and verified against that source tree with
-`scripts/verify_package.py`. Its SHA-256 is
-`920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac`. Only
-`LICENSE`, `README.md`, `readme/README_zh_Hans.md`, and `pyproject.toml` differ
-from the tagged release package; all runtime code and dependencies are unchanged.
+The package submitted in this PR is byte-identical to that release asset (same
+SHA-256, `920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac`). It
+contains the README badge from `51d95bc` and the Apache-2.0 relicense from
+`5a67e1d`, and was verified against the tagged source tree with
+`scripts/verify_package.py`.
 
 Dify Community Edition and Dify Cloud were not re-exercised from this local
-environment. The tagged v0.1.6 `.difypkg` was smoke-tested in Linux CI through the
+environment. The v0.1.6 `.difypkg` was smoke-tested in Linux CI through the
 official Dify plugin CLI with three deterministic invocations (missing location,
-oversized location, unsupported units). The rebuilt PR package differs from that
-tagged package only in `LICENSE`, `README.md`, `readme/README_zh_Hans.md`, and
-`pyproject.toml`, and its runtime file bytes were verified against the source
-tree. The full suite runs against mocked providers; the network
+oversized location, unsupported units). The PR package is byte-identical to the
+tagged release package, and its runtime file bytes were verified against the
+source tree. The full suite runs against mocked providers; the network
 endpoints and permissions are unchanged from 0.1.5.
 
 ## Reviewer notes
@@ -108,7 +108,7 @@ This is a version-update PR and contains only:
 AlexMultiAgent/myweather/myweather-0.1.6.difypkg
 ```
 
-Tagged 0.1.6 release asset (original CI build):
+Tagged 0.1.6 release asset (CI build from tag `v0.1.6` at `3e0bbcf`):
 
 ```text
 https://github.com/AlexMultiAgent/dify-plugin-myweather/releases/download/v0.1.6/myweather-0.1.6.difypkg
@@ -117,10 +117,10 @@ https://github.com/AlexMultiAgent/dify-plugin-myweather/releases/download/v0.1.6
 Tagged release SHA-256:
 
 ```text
-9a31e7a40f95049c85d54dfbc3f1af90f8f7be82ba8ce6394e83cbb33f08f8b7
+920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac
 ```
 
-PR package SHA-256:
+PR package SHA-256 (byte-identical to the tagged release asset):
 
 ```text
 920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac
@@ -134,7 +134,7 @@ the Apache-2.0 relicense in `LICENSE` (with the matching license lines in both
 READMEs and the `license` field in `pyproject.toml`). The
 0.1.6 release also carries a signed build-provenance bundle
 (`myweather-0.1.6.sigstore.json`) as a GitHub Release asset; it attests the tagged
-release package, not the rebuilt PR package.
+release package, which is byte-identical to the package in this PR.
 
 ## Source repository update
 
@@ -148,8 +148,10 @@ the Apache License 2.0:
 
 Commit: https://github.com/AlexMultiAgent/dify-plugin-myweather/commit/5a67e1d
 
-Because these updates were made after the original 0.1.6 release, the package in
-this PR was rebuilt from main so the bundled `LICENSE`, `README.md`,
-`readme/README_zh_Hans.md`, and `pyproject.toml` include them. Only those four
-files differ from the original 0.1.6 release package; runtime code and
-dependencies are unchanged.
+Because these updates were made after the original 0.1.6 release, tag `v0.1.6`
+now points to main commit `3e0bbcf`, which includes both updates. The
+release CI rebuilt the package from that tagged source, regenerated the build
+provenance bundle, refreshed the release notes from `CHANGELOG.md`, and replaced
+the release assets. The package in this PR is byte-identical to the rebuilt
+release asset; runtime code and dependencies are unchanged from the original
+0.1.6 build.
