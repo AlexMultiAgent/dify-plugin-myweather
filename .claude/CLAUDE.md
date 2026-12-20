@@ -13,14 +13,14 @@ uv run pyright                                                 # type gate
 uv run pip-audit --no-deps --disable-pip -r requirements.txt   # dependency audit
 
 # package: build from the parent with -o, then verify the runtime contents
-cd .. && dify plugin package dify-plugin-myweather -o "dify-plugin-myweather/myweather-0.1.5.difypkg"
-uv run python scripts/verify_package.py myweather-0.1.5.difypkg --source-root .
-dify plugin run myweather-0.1.5.difypkg -l    # list the tools in a package locally
-uv run python scripts/smoke_package.py myweather-0.1.5.difypkg  # Linux only: stdio smoke via the Dify CLI
+cd .. && dify plugin package dify-plugin-myweather -o "dify-plugin-myweather/myweather-0.1.6.difypkg"
+uv run python scripts/verify_package.py myweather-0.1.6.difypkg --source-root .
+dify plugin run myweather-0.1.6.difypkg -l    # list the tools in a package locally
+uv run python scripts/smoke_package.py myweather-0.1.6.difypkg  # Linux only: stdio smoke via the Dify CLI
 
 # marketplace validation -- the bar is 0 blocking failures
 git clone --depth 1 https://github.com/langgenius/dify-marketplace-toolkit /tmp/dify-marketplace-toolkit
-python /tmp/dify-marketplace-toolkit/validator/validate-difypkg.py myweather-0.1.5.difypkg --pr-body-file docs/marketplace/PR_BODY_v0.1.5.md
+python /tmp/dify-marketplace-toolkit/validator/validate-difypkg.py myweather-0.1.6.difypkg --pr-body-file docs/marketplace/PR_BODY_v0.1.6.md
 ```
 
 The executable-permission warning the validator prints on every file is a Windows
@@ -175,8 +175,8 @@ The plugin reaches the debug daemon through `.env` (`REMOTE_INSTALL_URL` /
 **The version baseline is what is published, not what is built here.** The next
 version is the one after the latest `.difypkg` under
 `langgenius/dify-plugins/AlexMultiAgent/myweather`; a local build that was never
-submitted does not count. `0.1.4` is published (Marketplace PR merged
-2026-11-18), so the next version is `0.1.5`.
+submitted does not count. `0.1.5` is published (Marketplace PR #3920 merged
+2026-11-24), so the next version is `0.1.6`.
 
 **Three things block a submission** (the rest are warnings): the manifest needs a
 top-level `repo` (a URL on github.com) and a top-level `contact` (an email); the
