@@ -29,6 +29,9 @@
   development dependencies.
 - Repository README now displays the OpenSSF Best Practices Passing badge
   (project 18415); the packaged `README.md` includes this update.
+- Relicensed the plugin under the Apache License 2.0 (previously MIT); the
+  packaged `LICENSE`, `README.md`, `readme/README_zh_Hans.md`, and
+  `pyproject.toml` carry the update.
 
 ## Risk level
 
@@ -72,7 +75,7 @@ pip-audit (runtime requirements): no known vulnerabilities
 requirements.txt matches uv export: yes (104 requirement lines)
 package verification: 19 runtime entries verified
 GitHub Actions Linux CI (tag v0.1.6): quality, Package smoke, and release jobs passed
-rebuilt package verification (main e6f7673): 19 runtime entries verified
+rebuilt package verification (main 5a67e1d): 19 runtime entries verified
 ```
 
 The package attached to the GitHub Release (built from tag `v0.1.6`) was downloaded
@@ -80,19 +83,21 @@ and verified against the tagged source tree. Its SHA-256 is
 `9a31e7a40f95049c85d54dfbc3f1af90f8f7be82ba8ce6394e83cbb33f08f8b7`, and its build
 provenance was verified with `gh attestation verify`.
 
-The package submitted in this PR was rebuilt from main commit `e6f7673` (which
-includes the README badge from `51d95bc`) with the official Dify plugin CLI 0.6.15
-and verified against that source tree with `scripts/verify_package.py`. Its SHA-256
-is `be25c8900fb4a56ee4012a816561097b88c48d10fafea5a49c368941926d5820`. Only
-`README.md` differs from the tagged release package; all runtime code and
-dependencies are unchanged.
+The package submitted in this PR was rebuilt from main commit `5a67e1d` (which
+includes the README badge from `51d95bc` and the Apache-2.0 relicense) with the
+official Dify plugin CLI 0.6.15 and verified against that source tree with
+`scripts/verify_package.py`. Its SHA-256 is
+`920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac`. Only
+`LICENSE`, `README.md`, `readme/README_zh_Hans.md`, and `pyproject.toml` differ
+from the tagged release package; all runtime code and dependencies are unchanged.
 
 Dify Community Edition and Dify Cloud were not re-exercised from this local
 environment. The tagged v0.1.6 `.difypkg` was smoke-tested in Linux CI through the
 official Dify plugin CLI with three deterministic invocations (missing location,
 oversized location, unsupported units). The rebuilt PR package differs from that
-tagged package only in `README.md`, and its runtime file bytes were verified
-against the source tree. The full suite runs against mocked providers; the network
+tagged package only in `LICENSE`, `README.md`, `readme/README_zh_Hans.md`, and
+`pyproject.toml`, and its runtime file bytes were verified against the source
+tree. The full suite runs against mocked providers; the network
 endpoints and permissions are unchanged from 0.1.5.
 
 ## Reviewer notes
@@ -118,13 +123,15 @@ Tagged release SHA-256:
 PR package SHA-256:
 
 ```text
-be25c8900fb4a56ee4012a816561097b88c48d10fafea5a49c368941926d5820
+920afa9bd5fcd88ea027ab5fd31903740ee727a5e735b967bf6ab7c20677a0ac
 ```
 
-Compared with 0.1.5, seven packaged files differ: the runtime fixes in
+Compared with 0.1.5, eight packaged files differ: the runtime fixes in
 `tools/transliteration.py` and `tools/weather_lookup.py`, the version strings in
-`manifest.yaml`, `pyproject.toml`, and `tools/weather_logic.py`, and the
-development-check documentation in `README.md` and `readme/README_zh_Hans.md`. The
+`manifest.yaml`, `pyproject.toml`, and `tools/weather_logic.py`, the
+development-check documentation in `README.md` and `readme/README_zh_Hans.md`, and
+the Apache-2.0 relicense in `LICENSE` (with the matching license lines in both
+READMEs and the `license` field in `pyproject.toml`). The
 0.1.6 release also carries a signed build-provenance bundle
 (`myweather-0.1.6.sigstore.json`) as a GitHub Release asset; it attests the tagged
 release package, not the rebuilt PR package.
@@ -136,7 +143,13 @@ https://www.bestpractices.dev/projects/18415
 
 Commit: https://github.com/AlexMultiAgent/dify-plugin-myweather/commit/51d95bc
 
-Because this documentation update was made after the original 0.1.6 release, the
-package in this PR was rebuilt from main so the bundled `README.md` includes the
-badge. Only `README.md` differs from the original 0.1.6 release package; runtime
-code and dependencies are unchanged.
+After the original 0.1.6 release, the repository was also relicensed from MIT to
+the Apache License 2.0:
+
+Commit: https://github.com/AlexMultiAgent/dify-plugin-myweather/commit/5a67e1d
+
+Because these updates were made after the original 0.1.6 release, the package in
+this PR was rebuilt from main so the bundled `LICENSE`, `README.md`,
+`readme/README_zh_Hans.md`, and `pyproject.toml` include them. Only those four
+files differ from the original 0.1.6 release package; runtime code and
+dependencies are unchanged.
