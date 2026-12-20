@@ -27,6 +27,8 @@
 - Hardened package verification and `.difyignore` against extra local artifacts,
   pinned the Dify CLI download checksum, and expanded Dependabot coverage to
   development dependencies.
+- Repository README now displays the OpenSSF Best Practices Passing badge
+  (project 18415); the packaged `README.md` includes this update.
 
 ## Risk level
 
@@ -70,12 +72,20 @@ pip-audit (runtime requirements): no known vulnerabilities
 requirements.txt matches uv export: yes (104 requirement lines)
 package verification: 19 runtime entries verified
 GitHub Actions Linux CI (tag v0.1.6): quality, Package smoke, and release jobs passed
+rebuilt package verification (main e6f7673): 19 runtime entries verified
 ```
 
-The package attached to the GitHub Release was downloaded and verified against the
-tagged source tree. Its SHA-256 is
+The package attached to the GitHub Release (built from tag `v0.1.6`) was downloaded
+and verified against the tagged source tree. Its SHA-256 is
 `9a31e7a40f95049c85d54dfbc3f1af90f8f7be82ba8ce6394e83cbb33f08f8b7`, and its build
 provenance was verified with `gh attestation verify`.
+
+The package submitted in this PR was rebuilt from main commit `e6f7673` (which
+includes the README badge from `51d95bc`) with the official Dify plugin CLI 0.6.15
+and verified against that source tree with `scripts/verify_package.py`. Its SHA-256
+is `be25c8900fb4a56ee4012a816561097b88c48d10fafea5a49c368941926d5820`. Only
+`README.md` differs from the tagged release package; all runtime code and
+dependencies are unchanged.
 
 Dify Community Edition and Dify Cloud were not re-exercised from this local
 environment. The built `.difypkg` was smoke-tested in Linux CI through the official
@@ -91,16 +101,22 @@ This is a version-update PR and contains only:
 AlexMultiAgent/myweather/myweather-0.1.6.difypkg
 ```
 
-Release asset:
+Tagged 0.1.6 release asset (original CI build):
 
 ```text
 https://github.com/AlexMultiAgent/dify-plugin-myweather/releases/download/v0.1.6/myweather-0.1.6.difypkg
 ```
 
-Package SHA-256:
+Tagged release SHA-256:
 
 ```text
 9a31e7a40f95049c85d54dfbc3f1af90f8f7be82ba8ce6394e83cbb33f08f8b7
+```
+
+PR package SHA-256:
+
+```text
+be25c8900fb4a56ee4012a816561097b88c48d10fafea5a49c368941926d5820
 ```
 
 Compared with 0.1.5, seven packaged files differ: the runtime fixes in
@@ -108,7 +124,8 @@ Compared with 0.1.5, seven packaged files differ: the runtime fixes in
 `manifest.yaml`, `pyproject.toml`, and `tools/weather_logic.py`, and the
 development-check documentation in `README.md` and `readme/README_zh_Hans.md`. The
 0.1.6 release also carries a signed build-provenance bundle
-(`myweather-0.1.6.sigstore.json`) as a GitHub Release asset.
+(`myweather-0.1.6.sigstore.json`) as a GitHub Release asset; it attests the tagged
+release package, not the rebuilt PR package.
 
 ## Source repository update
 
@@ -117,4 +134,7 @@ https://www.bestpractices.dev/projects/18415
 
 Commit: https://github.com/AlexMultiAgent/dify-plugin-myweather/commit/51d95bc
 
-This documentation update was made after the 0.1.6 release; the submitted 0.1.6 package, its contents, and its SHA-256 are unchanged.
+Because this documentation update was made after the original 0.1.6 release, the
+package in this PR was rebuilt from main so the bundled `README.md` includes the
+badge. Only `README.md` differs from the original 0.1.6 release package; runtime
+code and dependencies are unchanged.
