@@ -1,6 +1,7 @@
 # MyWeather
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexMultiAgent/dify-plugin-myweather/badge)](https://api.scorecard.dev/projects/github.com/AlexMultiAgent/dify-plugin-myweather)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18415/badge)](https://www.bestpractices.dev/projects/18415)
 
 MyWeather is a Dify weather plugin that requires no API key.
 
