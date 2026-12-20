@@ -388,8 +388,9 @@ def romanize_kana(text: str) -> str:
             continue
         romaji_parts.append(romaji)
 
-    # A doubled vowel is written as a single letter (Ōsaka -> Osaka).
-    return re.sub(r"([aeiou])\1", r"\1", "".join(romaji_parts))
+    # A doubled o is written as a single letter (Ōsaka -> Osaka); other doubled
+    # vowels such as ii are distinct morae and must be kept (Niigata, Fujii).
+    return re.sub(r"oo", "o", "".join(romaji_parts))
 
 
 # ---------------------------------------------------------------------------
@@ -410,14 +411,26 @@ def has_kanji(text: str) -> bool:
 
 
 # Korean cities and counties carry an administrative suffix ("수원시") that the
-# Latin names the upstream index uses drop ("Suwon").
-_KOREAN_ADMIN_SUFFIXES = ("시", "군", "도")
+# Latin names the upstream index uses drop ("Suwon"). Compound suffixes such as
+# "특별시" and "광역시" must be removed whole ("서울특별시" -> "서울").
+_KOREAN_ADMIN_SUFFIXES = (
+    "특별자치시",
+    "특별자치도",
+    "특별시",
+    "광역시",
+    "자치시",
+    "자치도",
+    "시",
+    "군",
+    "도",
+)
 
 
 def strip_korean_admin_suffix(text: str) -> str:
     """Drop a trailing Korean administrative suffix from a place name."""
-    if len(text) >= 3 and text[-1] in _KOREAN_ADMIN_SUFFIXES:
-        return text[:-1]
+    for suffix in _KOREAN_ADMIN_SUFFIXES:
+        if len(text) - len(suffix) >= 2 and text.endswith(suffix):
+            return text[: -len(suffix)]
     return text
 
 

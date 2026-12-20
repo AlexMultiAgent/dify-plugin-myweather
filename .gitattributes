@@ -1,0 +1,3 @@
+# Keep text files LF in the repository and in working trees so a local build
+# on Windows can be verified byte-for-byte against a Linux-built release.
+* text=auto eol=lf
