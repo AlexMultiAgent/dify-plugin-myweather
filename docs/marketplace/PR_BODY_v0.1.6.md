@@ -88,10 +88,12 @@ is `be25c8900fb4a56ee4012a816561097b88c48d10fafea5a49c368941926d5820`. Only
 dependencies are unchanged.
 
 Dify Community Edition and Dify Cloud were not re-exercised from this local
-environment. The built `.difypkg` was smoke-tested in Linux CI through the official
-Dify plugin CLI with three deterministic invocations (missing location, oversized
-location, unsupported units). The full suite runs against mocked providers; the
-network endpoints and permissions are unchanged from 0.1.5.
+environment. The tagged v0.1.6 `.difypkg` was smoke-tested in Linux CI through the
+official Dify plugin CLI with three deterministic invocations (missing location,
+oversized location, unsupported units). The rebuilt PR package differs from that
+tagged package only in `README.md`, and its runtime file bytes were verified
+against the source tree. The full suite runs against mocked providers; the network
+endpoints and permissions are unchanged from 0.1.5.
 
 ## Reviewer notes
 
