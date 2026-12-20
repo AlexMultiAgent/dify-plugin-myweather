@@ -7,8 +7,8 @@ Check each item before submitting to the Dify Marketplace.
 - [ ] Before choosing a version, check the latest official package under
   `langgenius/dify-plugins/AlexMultiAgent/myweather` and increment from that
   published version. Local, unpublished `.difypkg` versions are not release baselines.
-  The current published baseline is `0.1.4` (merged 2026-11-18), so the next
-  version is `0.1.5`.
+  The current published baseline is `0.1.5` (Marketplace PR #3920 merged
+  2026-11-24), so the next version is `0.1.6`.
 - [ ] `manifest.yaml` version matches the packaged `.difypkg` version AND the `USER_AGENT` string in `tools/weather_logic.py`
 - [ ] `author` field is consistent across `manifest.yaml`, `provider/myweather.yaml`, and `tools/weather_lookup.yaml`
 - [ ] `created_at` reflects the initial publish date (`2026-04-08T00:00:00Z`)
@@ -59,7 +59,7 @@ input directory, so the output path is given explicitly:
 
 ```bash
 cd ..
-dify plugin package dify-plugin-myweather -o myweather-0.1.5.difypkg
+dify plugin package dify-plugin-myweather -o myweather-0.1.6.difypkg
 ```
 
 `.difyignore` is the only filter — `.gitignore` is ignored — so it has to name
@@ -67,7 +67,7 @@ dify plugin package dify-plugin-myweather -o myweather-0.1.5.difypkg
 package itself. Check the contents of the result before submitting it:
 
 ```bash
-uv run python scripts/verify_package.py ../myweather-0.1.5.difypkg --source-root .
+uv run python scripts/verify_package.py ../myweather-0.1.6.difypkg --source-root .
 ```
 
 - [ ] Packaging command succeeds without errors

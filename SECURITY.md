@@ -52,8 +52,8 @@ Out of scope:
 
 | Version | Supported |
 | --- | --- |
-| 0.1.5 | Yes — current release |
-| 0.1.4 | No — superseded by 0.1.5 |
+| 0.1.6 | Yes — current release |
+| 0.1.5 | No — superseded by 0.1.6 |
 
 Only the latest published release receives fixes; older versions are not
 maintained.

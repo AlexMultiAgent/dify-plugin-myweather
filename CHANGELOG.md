@@ -3,6 +3,28 @@
 All notable changes to MyWeather are documented in this file. The newest release
 is listed first.
 
+## 0.1.6 - 2026-12-20
+
+### Fixed
+
+- Japanese kana romanization now preserves a doubled `i` (for example,
+  `にいがた` -> `niigata` and `ふじい` -> `fujii`) while still collapsing `oo`.
+- Korean place names carrying compound administrative suffixes are normalized
+  correctly (`서울특별시` -> `서울`, `부산광역시` -> `부산`,
+  `세종특별자치시` -> `세종`, `제주특별자치도` -> `제주`).
+- Error responses now cap the echoed location at 200 characters, and an explicit
+  `language` value is honored when the location is empty.
+
+### Changed
+
+- Linux CI now smoke-tests the built `.difypkg` through the official Dify plugin
+  CLI (`dify plugin run`) with deterministic missing-location, oversized-location,
+  and unsupported-units cases.
+- The package verifier now rejects unexpected extra entries and additional local
+  artifacts; `.difyignore` mirrors those rules.
+- CI verifies the pinned Dify CLI checksum before use, and Dependabot now covers
+  development dependencies as well as the pinned GitHub Actions.
+
 ## 0.1.5 - 2026-11-23
 
 ### Changed
