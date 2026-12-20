@@ -220,7 +220,7 @@ References:
 
 ## License
 
-MIT License. See [LICENSE](./LICENSE).
+Apache License 2.0. See [LICENSE](./LICENSE).
 
 For the Simplified Chinese version of this document, see
 [readme/README_zh_Hans.md](./readme/README_zh_Hans.md).
