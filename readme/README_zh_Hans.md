@@ -181,10 +181,14 @@ cd ..
 dify plugin package dify-plugin-myweather -o myweather-ci.difypkg
 cd dify-plugin-myweather
 uv run python scripts/verify_package.py ../myweather-ci.difypkg --source-root .
+# 仅限 Linux：Dify CLI 的本地运行环境会创建 .venv/bin/python。
+uv run python scripts/smoke_package.py ../myweather-ci.difypkg
 ```
 
 插件自身不会记录原始地点文本，包括 debug 日志。
 包验证脚本会拒绝开发文件，并要求所有运行文件与源码逐字节一致。
+包冒烟测试脚本通过官方 Dify Plugin CLI 加载构建好的包，并按输出契约校验
+确定性的错误路径调用；CI 在 ubuntu-latest 的 `Package smoke` 作业中运行它。
 
 ## 发布流程
 

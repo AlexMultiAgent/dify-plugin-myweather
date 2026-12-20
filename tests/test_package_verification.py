@@ -77,3 +77,37 @@ def test_package_verifier_rejects_development_files(tmp_path, extra):
 
     assert result.returncode != 0
     assert "forbidden" in result.stderr.lower()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        "tmp/scratch-notes.txt",
+        ".vscode/settings.json",
+        ".idea/workspace.xml",
+        ".DS_Store",
+        "Thumbs.db",
+        "debug.err",
+        "debug.out",
+        ".gitattributes",
+    ],
+)
+def test_package_verifier_rejects_local_scratch_and_editor_files(tmp_path, extra):
+    package = tmp_path / "myweather.difypkg"
+    _write_package(package, extra=extra)
+
+    result = _run_verifier(package)
+
+    assert result.returncode != 0
+    assert "forbidden" in result.stderr.lower()
+
+
+@pytest.mark.parametrize("extra", ["notes.txt", "tools/extra.py"])
+def test_package_verifier_rejects_unexpected_extra_entries(tmp_path, extra):
+    package = tmp_path / "myweather.difypkg"
+    _write_package(package, extra=extra)
+
+    result = _run_verifier(package)
+
+    assert result.returncode != 0
+    assert "unexpected" in result.stderr.lower()

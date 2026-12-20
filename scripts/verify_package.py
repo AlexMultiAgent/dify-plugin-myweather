@@ -34,17 +34,20 @@ FORBIDDEN_DIRECTORIES = frozenset(
         ".codex",
         ".git",
         ".github",
+        ".idea",
         ".playwright-mcp",
         ".pytest_cache",
         ".remember",
         ".ruff_cache",
         ".superpowers",
         ".venv",
+        ".vscode",
         "__pycache__",
         "docs",
         "output",
         "scripts",
         "tests",
+        "tmp",
         "venv",
     }
 )
@@ -52,13 +55,16 @@ FORBIDDEN_DIRECTORIES = frozenset(
 FORBIDDEN_FILES = frozenset(
     {
         "CLAUDE.local.md",
+        ".DS_Store",
         ".difyignore",
         ".env",
         ".env.example",
+        ".gitattributes",
         ".gitignore",
         "CHANGELOG.md",
         "MARKETPLACE_CHECKLIST.md",
         "SECURITY.md",
+        "Thumbs.db",
         "uv.lock",
     }
 )
@@ -76,8 +82,8 @@ def _forbidden_reason(name: str) -> str | None:
         return "development-only file"
     if path.name.startswith(".env"):
         return "environment file"
-    if path.suffix in {".difypkg", ".pyc"}:
-        return "generated artifact"
+    if path.suffix in {".difypkg", ".err", ".out", ".pyc"}:
+        return "local or generated artifact"
     return None
 
 
@@ -112,6 +118,12 @@ def verify_package(package_path: Path, source_root: Path) -> int:
                     f"{name} ({reason})" for name, reason in sorted(forbidden.items())
                 )
                 raise PackageVerificationError(f"forbidden entries: {details}")
+
+            unexpected = sorted(set(names) - set(REQUIRED_FILES))
+            if unexpected:
+                raise PackageVerificationError(
+                    f"unexpected entries: {', '.join(unexpected)}"
+                )
 
             corrupt = archive.testzip()
             if corrupt is not None:

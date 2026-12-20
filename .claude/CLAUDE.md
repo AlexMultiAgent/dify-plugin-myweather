@@ -7,7 +7,7 @@ Simplified Chinese, Traditional Chinese, Japanese and Korean.
 
 ```bash
 # the four CI gates -- `uv run` matches CI exactly
-uv run pytest -q                                               # 256 tests, ~30s
+uv run pytest -q                                               # 301 tests, ~40s
 uv run ruff check . && uv run ruff format --check .            # lint + format (rule set pinned in pyproject.toml)
 uv run pyright                                                 # type gate
 uv run pip-audit --no-deps --disable-pip -r requirements.txt   # dependency audit
@@ -15,7 +15,8 @@ uv run pip-audit --no-deps --disable-pip -r requirements.txt   # dependency audi
 # package: build from the parent with -o, then verify the runtime contents
 cd .. && dify plugin package dify-plugin-myweather -o "dify-plugin-myweather/myweather-0.1.5.difypkg"
 uv run python scripts/verify_package.py myweather-0.1.5.difypkg --source-root .
-dify plugin run myweather-0.1.5.difypkg -l    # smoke-test a package locally
+dify plugin run myweather-0.1.5.difypkg -l    # list the tools in a package locally
+uv run python scripts/smoke_package.py myweather-0.1.5.difypkg  # Linux only: stdio smoke via the Dify CLI
 
 # marketplace validation -- the bar is 0 blocking failures
 git clone --depth 1 https://github.com/langgenius/dify-marketplace-toolkit /tmp/dify-marketplace-toolkit
@@ -47,7 +48,8 @@ as missing.
 | `tools/transliteration.py` | Hangul/Kana romanizers, place-name variants |
 | `tools/translations.py` | 146 weather-condition terms × 4 languages |
 | `scripts/verify_package.py` | the runtime-package contract CI enforces |
-| `tests/` | 4 modules; the logic layer, transliteration, config and packaging |
+| `scripts/smoke_package.py` | Linux-only stdio smoke test through the official Dify CLI |
+| `tests/` | 5 modules; the logic layer, transliteration, config, packaging and smoke contract |
 | `.github/workflows/ci.yml` | the gates, plus tag → GitHub Release |
 | `MARKETPLACE_CHECKLIST.md` | pre-submit checklist |
 | `docs/marketplace/` | release flow + the PR body for the current version |
@@ -68,6 +70,15 @@ shipped the whole `.git/` directory, a later one shipped `.env`, and Playwright'
 files, rejects dev-only files and directories, and compares every packaged file
 byte-for-byte against the source root. Run it after every build — a `.difyignore`
 slip fails there instead of in the Marketplace.
+
+**The package smoke test needs Linux.** `dify plugin run` creates the plugin's
+local Python runtime at `.venv/bin/python`, which is a POSIX layout, so
+`scripts/smoke_package.py` runs in the `Package smoke` CI job on
+ubuntu-latest. On Windows its validator and pinned cases are covered by
+`tests/test_smoke_package.py`. The cases exercise deterministic error paths
+(missing location, oversized location, unsupported units), so the job does
+not depend on live weather providers. The Dify CLI version and checksum are
+pinned once at workflow level and shared by the package-build and smoke jobs.
 
 **Version lives in four places** and must agree: `manifest.yaml` `version`,
 `manifest.yaml` `meta.version`, `pyproject.toml` `version`, and `USER_AGENT`

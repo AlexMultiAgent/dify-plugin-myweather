@@ -4,7 +4,12 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.weather_logic import WeatherLookupError, _resolve_language, get_weather
+from tools.weather_logic import (
+    MAX_LOCATION_LENGTH,
+    WeatherLookupError,
+    _resolve_language,
+    get_weather,
+)
 
 
 def _as_bool(value: Any) -> bool:
@@ -102,10 +107,12 @@ class WeatherLookupTool(Tool):
         self, tool_parameters: dict[str, Any]
     ) -> Generator[ToolInvokeMessage, None, None]:
         location = str(tool_parameters.get("location", "")).strip()
+        language = str(tool_parameters.get("language", "auto")).strip() or "auto"
 
         if not location:
-            error_text = _error_message("", "Location is required.", "en-US")
-            empty = _empty_result("en-US", "", error_text)
+            resolved_lang = _resolve_language(language, "")
+            error_text = _error_message("", "Location is required.", resolved_lang)
+            empty = _empty_result(resolved_lang, "", error_text)
             for field in _OUTPUT_FIELDS:
                 yield self.create_variable_message(field, empty[field])
             yield self.create_json_message(empty)
@@ -117,7 +124,6 @@ class WeatherLookupTool(Tool):
             str(tool_parameters.get("source_preference", "open-meteo")).strip()
             or "open-meteo"
         )
-        language = str(tool_parameters.get("language", "auto")).strip() or "auto"
         include_raw_json = _as_bool(tool_parameters.get("include_raw_json", False))
 
         try:
@@ -128,9 +134,10 @@ class WeatherLookupTool(Tool):
                 language=language,
             )
         except WeatherLookupError as exc:
-            resolved_lang = _resolve_language(language, location)
-            error_text = _error_message(location, str(exc), resolved_lang)
-            empty = _empty_result(resolved_lang, location, error_text)
+            display_location = location[:MAX_LOCATION_LENGTH]
+            resolved_lang = _resolve_language(language, display_location)
+            error_text = _error_message(display_location, str(exc), resolved_lang)
+            empty = _empty_result(resolved_lang, display_location, error_text)
             for field in _OUTPUT_FIELDS:
                 yield self.create_variable_message(field, empty[field])
             yield self.create_json_message(empty)
