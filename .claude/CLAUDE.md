@@ -52,6 +52,7 @@ as missing.
 | `tests/` | 5 modules; the logic layer, transliteration, config, packaging and smoke contract |
 | `.github/workflows/ci.yml` | the gates, plus tag → GitHub Release |
 | `MARKETPLACE_CHECKLIST.md` | pre-submit checklist |
+| `docs/README.md` | documentation index; `docs/superpowers/plans/` is archived history |
 | `docs/marketplace/` | release flow + the PR body for the current version |
 
 `tools/weather_logic.py` is the unit under test; `tools/weather_lookup.py` is a

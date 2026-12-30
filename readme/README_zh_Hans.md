@@ -50,7 +50,7 @@ Seoul, South Korea: 구름많음. 기온 12.6°C, 체감 10.1°C, 습도 61%, �
 | `wttr.in` | 兜底天气数据源 |
 
 若 Dify 部署限制出网，请放行这三个域名。插件只发送用户输入的地点文本，
-详见 [PRIVACY.md](./PRIVACY.md)。
+详见 [PRIVACY.md](../PRIVACY.md)。
 
 ## 工具参数
 
@@ -213,6 +213,6 @@ PR 流程见 [docs/marketplace/README.md](../docs/marketplace/README.md)。
 
 ## 许可协议
 
-Apache License 2.0，详见 [LICENSE](./LICENSE)。
+Apache License 2.0，详见 [LICENSE](../LICENSE)。
 
 英文版文档见 [README.md](../README.md)。
