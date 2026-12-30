@@ -27,6 +27,11 @@ The executable-permission warning the validator prints on every file is a Window
 host artifact (`os.access(X_OK)` is true for any existing file there); CI runs on
 Linux and does not report it.
 
+`dify` is the official Dify plugin CLI. CI pins the exact version and SHA-256 at
+workflow level in `.github/workflows/ci.yml` (`DIFY_CLI_VERSION`,
+`DIFY_CLI_SHA256`); install the matching `langgenius/dify-plugin-daemon` release
+binary when a local package command reports `dify: command not found`.
+
 The lint/type/audit tools are dev dependencies: `uv sync --locked --group dev`.
 `uv run pyright` resolves the project interpreter on its own; a standalone
 `pyright` needs `--pythonpath <python>` or it reports every third-party import
@@ -84,7 +89,9 @@ pinned once at workflow level and shared by the package-build and smoke jobs.
 **Version lives in four places** and must agree: `manifest.yaml` `version`,
 `manifest.yaml` `meta.version`, `pyproject.toml` `version`, and `USER_AGENT`
 in `tools/weather_logic.py`. CI reads `pyproject.toml` for the package name and
-for the `vX.Y.Z` tag check, so the tag has to equal that version.
+for the `vX.Y.Z` tag check, so the tag has to equal that version. The command
+examples in this file embed the current version (`myweather-0.1.6.difypkg`);
+refresh them together with the bump.
 
 **Never show the raw query as the location.** `location` and `summary` must
 name the place the provider actually matched; showing the query once hid a
