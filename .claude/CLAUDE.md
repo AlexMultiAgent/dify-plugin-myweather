@@ -32,6 +32,18 @@ workflow level in `.github/workflows/ci.yml` (`DIFY_CLI_VERSION`,
 `DIFY_CLI_SHA256`); install the matching `langgenius/dify-plugin-daemon` release
 binary when a local package command reports `dify: command not found`.
 
+`uv` is the Python package manager all commands above use. Install it once
+(`%USERPROFILE%\.local\bin` on Windows, `~/.local/bin` on macOS/Linux), reopen
+the shell, then sync the locked dev environment:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
 The lint/type/audit tools are dev dependencies: `uv sync --locked --group dev`.
 `uv run pyright` resolves the project interpreter on its own; a standalone
 `pyright` needs `--pythonpath <python>` or it reports every third-party import
